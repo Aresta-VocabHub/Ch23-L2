@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Farsi Vocabulary Challenge - Chapter 23_Lesson 2</title>
+<style>
+  body {
+    font-family: "Times New Roman", serif;
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 10px;
+  }
+  h1, h2, #vocab-word, #context-section {
+    text-align: center;
+  }
+  h1 {
+    font-weight: bold;
+    font-size: 2.2rem;
+    margin-bottom: 0;
+  }
+  h2 {
+    font-weight: normal;
+    font-size: 1.2rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
+  #vocab-word {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+  #answers {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+  .answer-box {
+    color: white;
+    font-family: "Times New Roman", serif;
+    font-size: 1.3rem;
+    padding: 15px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .color-blue {
+    background-color: #2196f3;
+  }
+  .color-orange {
+    background-color: #ff9800;
+  }
+  .color-purple {
+    background-color: #9c27b0;
+  }
+  .answer-box .feedback {
+    margin-left: 15px;
+    font-size: 1.5rem;
+  }
+  #context-section {
+    margin-top: 10px;
+    margin-bottom: 20px;
+  }
+  #reveal-btn {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 7px 15px;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  #farsi-context {
+    /* FIX: start blurred so Reveal Context can un-blur it */
+    filter: blur(6px);
+    font-size: 1.1rem;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    user-select: none;
+    min-height: 55px;
+    margin: 0 auto;
+    max-width: 600px;
+  }
+  #farsi-context.context-clear {
+    filter: none;
+    user-select: text;
+  }
+  #english-context {
+    margin-top: 10px;
+    font-style: italic;
+    color: #555;
+    min-height: 30px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  audio {
+    width: 100%;
+    margin-top: 10px;
+    outline: none;
+  }
+  #navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  button {
+    font-family: "Times New Roman", serif;
+    font-size: 1rem;
+    padding: 10px 18px;
+    cursor: pointer;
+    background-color: #2196f3;
+    border: none;
+    border-radius: 6px;
+    color: white;
+  }
+  button:disabled {
+    background-color: #90caf9;
+    cursor: not-allowed;
+  }
+  #progress-text {
+    font-size: 1rem;
+  }
+  @media (max-width: 480px) {
+    body {
+      margin: 10px;
+    }
+    .answer-box {
+      font-size: 1rem;
+      padding: 12px 15px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>Farsi Vocabulary Challenge</h1>
+<h2>Chapter 23_Lesson 2</h2>
+
+<div id="vocab-word">Loading...</div>
+
+<div id="answers"></div>
+
+<div id="context-section">
+  <button id="reveal-btn">Reveal Context</button>
+  <div id="farsi-context">...</div>
+  <div id="english-context"></div>
+  <audio id="audio-player" controls preload="none">
+    <source src="" type="audio/wav" />
+    Your browser does not support the audio element.
+  </audio>
+</div>
+
+<div id="navigation">
+  <button id="back-btn">Back</button>
+  <div id="progress-text"></div>
+  <button id="next-btn">Next</button>
+</div>
+
+<script>
+  const totalWords = 25;
+  let currentIndex = 0;
+
+const vocabData = [
+  {
+    word: "آموزش از راه دور",
+    correct: "distance learning",
+    distractors: ["long distance call", "far-fetched"],
+    farsiContext: "در دوران کرونا، بسیاری از دانشگاه‌ها مجبور شدند به جای کلاس‌های حضوری، از طریق آموزش از راه دور به دانشجویان آموزش دهند که این تغییر برای استادان و دانشجویان تجربه‌ای تازه و چالش‌برانگیز بود",
+    englishContext: "Many graduates remain uncertain about their career future under current economic conditions and are unable to find jobs that match their education",
+    audio: "01.wav"
+  },
+  {
+    word: "اِختِصاص دادَن",
+    correct: "to allocate, to dedicate",
+    distractors: ["to specify", "specialized"],
+    farsiContext: "دولت امسال تصمیم گرفت بودجه‌ی بیشتری را به پژوهش‌های علمی اختصاص دهد تا دانشگاه‌ها بتوانند در رقابت‌های بین‌المللی موفق‌تر باشند",
+    englishContext: "This year, the government decided to allocate more funding to scientific research so that universities could be more successful in international competitions",
+    audio: "02.wav"
+  },
+  {
+    word: "اُستاد/ اَساتید",
+    correct: "professor(s)",
+    distractors: ["documents", "guild"],
+    farsiContext: "بسیاری از اساتید معتقدند که روش‌های سنتی تدریس دیگر پاسخ‌گوی نیازهای نسل جدید دانشجویان نیست و روش های نوین تدریس باید جایگزین روشهای سنتی شود",
+    englishContext: "Many professors believe that traditional teaching methods no longer meet the needs of the new generation of students, and that modern methods should replace the old ones",
+    audio: "03.wav"
+  },
+  {
+    word: "اُلَمپیاد",
+    correct: "Olympiad-international contest",
+    distractors: ["Olympic", "Sports Competition"],
+    farsiContext: "دانش‌آموزانی که در المپیاد ریاضی موفق شدند، بورسیه‌ی تحصیلات تکمیلی در معتبرترین دانشگاه‌های جهان را دریافت کردند",
+    englishContext: "Students who succeeded in the Mathematics Olympiad received postgraduate scholarships at the most reputable universities in the world",
+    audio: "04.wav"
+  },
+  {
+    word: "بااَنگیزه",
+    correct: "motivated",
+    distractors: ["hopeful", "determined"],
+    farsiContext: "دانشجویان باانگیزه معمولاً حتی در شرایط دشوار نیز مسیر یادگیری را با پشتکار ادامه می‌دهند",
+    englishContext: "Motivated students usually continue their learning journey with persistence, even under difficult circumstances",
+    audio: "05.wav"
+  },
+  {
+    word: "بِلاتَکلیف",
+    correct: "uncertain",
+    distractors: ["assignment", "assigned"],
+    farsiContext: "بسیاری از فارغ‌التحصیلان در شرایط اقتصادی فعلی، نسبت به آینده‌ی شغلی خود بلاتکلیف باقی مانده‌اند و قادر به یافتن شغل مناسب با تحصیلاتشان نیستند",
+    englishContext: "Many graduates remain uncertain about their career future under current economic conditions and are unable to find jobs that match their education",
+    audio: "06.wav"
+  },
+  {
+    word: "تحصیلات تکمیلی",
+    correct: "postgraduate education",
+    distractors: ["completed education", "Complementary School"],
+    farsiContext: "ورود به تحصیلات تکمیلی در رشته‌ی روان‌شناسی نیازمند گذراندن آزمون‌های دشوار و کسب امتیاز بالا در مصاحبه است",
+    englishContext: "Admission to postgraduate studies in psychology requires passing difficult exams and achieving high scores in the interview",
+    audio: "07.wav"
+  },
+  {
+    word: "تعلیم، تَدریس",
+    correct: "teaching",
+    distractors: ["professor(s)", "science"],
+    farsiContext: "تعلیم و تدریس در دانشگاه‌ها تنها به انتقال علم و دانش محدود نمی‌شود، بلکه پرورش تفکر انتقادی نیز بخش مهّمی از آن است",
+    englishContext: "Teaching at universities is not limited only to the transfer of knowledge, but also includes the essential task of fostering critical thinking",
+    audio: "08.wav"
+  },
+  {
+    word: "نزدیک، تَنگاتَنگ",
+    correct: "tight, close",
+    distractors: ["straight", "adjacent"],
+    farsiContext: "رابطه‌ی نزدیک و تنگاتنگ بین دانشگاه و حوزه صنعت دیجیتال می‌تواند به نوآوری‌های گسترده ای در زمینه‌ی سخت‌افزار و نرم‌افزار منجر شود",
+    englishContext: "The close relationship between universities and the digital industry can lead to broad innovations in hardware and software domain",
+    audio: "09.wav"
+  },
+  {
+    word: "دانِشکَدِه",
+    correct: "college",
+    distractors: ["vocational school", "science center"],
+    farsiContext: "دانشکده‌ی ریاضیات امسال یک همایش بین‌المللی با حضور نخبگان داخلی و خارجی برگزار کرد",
+    englishContext: "The Faculty of Mathematics held an international conference this year with the participation of both domestic and foreign elites",
+    audio: "10.wav"
+  },
+  {
+    word: "دُشوار",
+    correct: "difficult",
+    distractors: ["pants", "hair dryer"],
+    farsiContext: "یادگیری ریاضیات در سطح پیشرفته برای بسیاری از دانشجویان رشته ریاضی بسیار دشوار است، اما با تلاش مستمر قابل دستیابی خواهد بود",
+    englishContext: "Studying advanced mathematics is very difficult for many math students, but with continuous effort it is achievable",
+    audio: "11.wav"
+  },
+  {
+    word: "رَوان‌شِناسی",
+    correct: "psychology",
+    distractors: ["psychologist", "psychiatrist"],
+    farsiContext: "تحقیقات اخیر در رشته‌ی روان‌شناسی نشان می‌دهد که اضطراب می‌تواند تمرکز دانشجویان را به طور جدی مختل کند",
+    englishContext: "Recent research in psychology shows that anxiety can seriously disrupt students’ concentration",
+    audio: "12.wav"
+  },
+  {
+    word: "ریاضیات",
+    correct: "mathematics",
+    distractors: ["content", "satisfied"],
+    farsiContext: "ریاضیات به عنوان مادر علوم، همواره نقش کلیدی در پیشرفت فناوری‌های نوین داشته است",
+    englishContext: "Mathematics, as the mother of sciences, has always played a key role in the advancement of modern technologies",
+    audio: "13.wav"
+  },
+  {
+    word: "سَخت‌اَفزار",
+    correct: "hardware",
+    distractors: ["hardworking", "tools"],
+    farsiContext: "کمبود سخت‌افزارهای پیشرفته در دانشگاه‌ها موجب شده است که برخی پروژه‌های تحقیقاتی با اختلال جدی مواجه شوند",
+    englishContext: "The shortage of advanced hardware in universities has caused some research projects to face serious disruptions",
+    audio: "14.wav"
+  },
+  {
+    word: "سَهمیِّه",
+    correct: "quota, share",
+    distractors: ["stock", "rational"],
+    farsiContext: "بسیاری از دانشجویان معتقدند که سیستم سهمیه‌بندی در دانشگاه‌ها عدالت آموزشی را زیر سؤال برده است",
+    englishContext: "Many students believe that the quota system in universities has called educational fairness into question",
+    audio: "15.wav"
+  },
+  {
+    word: "ضِدِّ اِنقِلاب",
+    correct: "anti-regime",
+    distractors: ["revolutionary guard", "revolutionary"],
+    farsiContext: "در تاریخ معاصر، گروه‌های ضد انقلاب تلاش‌های گسترده‌ای برای ایجاد اختلال در نظام آموزشی کشور انجام داده‌اند",
+    englishContext: "In modern history, anti-regime groups have made extensive efforts to disrupt the country’s educational system",
+    audio: "16.wav"
+  },
+  {
+    word: "کارشِناسیِ اَرشَد",
+    correct: "master’s degree",
+    distractors: ["expertise", "master"],
+    farsiContext: "او پس از اخذ مدرک کارشناسی ارشد در رشته‌ی روان‌شناسی، تصمیم گرفت تحصیلات خود را در سطح دکترا ادامه دهد",
+    englishContext: "After obtaining his master’s degree in psychology, he decided to continue his education at the doctoral level",
+    audio: "17.wav"
+  },
+  {
+    word: "گَزاف",
+    correct: "exorbitant, too expensive",
+    distractors: ["huge", "mass"],
+    farsiContext: "شهریه‌ی گزاف دانشگاه‌های خصوصی، بسیاری از دانشجویان مستعد را از ادامه‌ی تحصیل بازمی‌دارد",
+    englishContext: "The exorbitant tuition fees of private universities prevent many talented students from continuing their education",
+    audio: "18.wav"
+  },
+  {
+    word: "اختلال ایجاد کردن، مُختَل کردن",
+    correct: "to disrupt",
+    distractors: ["to create", "to cancel"],
+    farsiContext: "قطع مداوم اینترنت می‌تواند فرایند آموزش از راه دور را به طور کامل مختل کند",
+    englishContext: "Frequent internet outages can completely disrupt the process of distance learning",
+    audio: "19.wav"
+  },
+  {
+    word: "مُعتَبَر",
+    correct: "reputable",
+    distractors: ["credit", "recognized"],
+    farsiContext: "دانشگاه تهران یکی از معتبرترین مراکز علمی در منطقه به شمار می‌رود و سالانه دانشجویانی بسیاری را از سراسر ایران به خود جذب می کند",
+    englishContext: "The University of Tehran is considered one of the most reputable academic centers in the region and attracts many students from across Iran every year",
+    audio: "20.wav"
+  },
+  {
+    word: "نُخبِه/ نُخبِگان",
+    correct: "elite(s)",
+    distractors: ["point", "areas"],
+    farsiContext: "نخبگان علمی کشور ایران نقش مهمی در پیشرفت و توسعه‌ی  کشور ایفا می‌کنند ولی متاًسفانه به دلیل سیاست های نادرست، بسیاری از این نخبگان بعد از فارغ التحصیل شدن جذب کشورهای خارجی می شوند",
+    englishContext: "Iran’s scientific elites play an important role in the country’s progress and development, but unfortunately, due to poor policies, many of these elites are recruited by foreign countries after graduation",
+    audio: "21.wav"
+  },
+  {
+    word: "همتا، نَظیر",
+    correct: "like, such as",
+    distractors: ["simultaneously", "pairwork"],
+    farsiContext: "او توانایی‌های پژوهشی بی‌نظیری دارد که در میان همتایانش کمتر نظیر آن دیده می‌شود و پژوهشهایش همیشه مورد توجه استادان پژوهشی دانشگاه  بوده است",
+    englishContext: "He has exceptional research abilities rarely seen among his peers, and his research has always drawn the attention of university professors",
+    audio: "22.wav"
+  },
+  {
+    word: "هفته نامه",
+    correct: "weekly newspaper/magazine",
+    distractors: ["weekly", "breaking news"],
+    farsiContext: "در هفته‌نامه‌ی دانشجویی، همواره مقالاتی در زمینه‌ی نقد آموزش و پرورش منتشر می‌شود",
+    englishContext: "In the student weekly magazine, articles on the critique of education are regularly published",
+    audio: "23.wav"
+  },
+  {
+    word: "هَموارِه",
+    correct: "always, continually",
+    distractors: ["sometimes", "occasionally"],
+    farsiContext: "علم همواره در طول تاریخ ابزاری برای ارتقای زندگی بشر بوده است و بشر توانسته از طریق علم به پیشرفت های بزرگی در زمینه های مختلف دست پیدا کند",
+    englishContext: "Science has always been a tool for improving human life throughout history, and humanity has been able to achieve great advancements in various fields through it",
+    audio: "24.wav"
+  },
+  {
+    word: "هِیأَتِ‌ عِلمی/هِیئَتِ عِلمی",
+    correct: "faculty",
+    distractors: ["delligation", "board of directors"],
+    farsiContext: "هیئت علمی دانشگاه موظف است علاوه بر تدریس، پژوهش‌های کاربردی نیز انجام دهد تا کیفیت آموزش ارتقا یابد",
+    englishContext: "The university faculty is responsible not only for teaching but also for conducting applied research in order to improve the quality of education",
+    audio: "25.wav"
+  }
+];
+
+  // shuffle answers function (mix correct and distractors)
+  function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  const vocabWordElem = document.getElementById("vocab-word");
+  const answersElem = document.getElementById("answers");
+  const farsiContextElem = document.getElementById("farsi-context");
+  const englishContextElem = document.getElementById("english-context");
+  const audioPlayer = document.getElementById("audio-player");
+  const backBtn = document.getElementById("back-btn");
+  const nextBtn = document.getElementById("next-btn");
+  const progressText = document.getElementById("progress-text");
+  const revealBtn = document.getElementById("reveal-btn");
+
+  let currentChances = 0; // track chances per word
+  let answeredCorrectly = false;
+
+  function loadWord(index) {
+    const vocab = vocabData[index];
+    currentChances = 0;
+    answeredCorrectly = false;
+
+    vocabWordElem.textContent = vocab.word;
+
+    // Prepare answer options array
+    let options = [
+      { text: vocab.correct, isCorrect: true },
+      { text: vocab.distractors[0], isCorrect: false },
+      { text: vocab.distractors[1], isCorrect: false },
+    ];
+
+    options = shuffleArray(options);
+
+    // Render answer boxes
+    answersElem.innerHTML = "";
+    const colors = ["color-blue", "color-orange", "color-purple"];
+    options.forEach((option, idx) => {
+      const div = document.createElement("div");
+      div.className = `answer-box ${colors[idx]}`;
+      div.textContent = option.text;
+      div.style.justifyContent = "center";
+      div.dataset.isCorrect = option.isCorrect;
+      div.dataset.index = idx;
+
+      // Clear any previous feedback span
+      let feedbackSpan = document.createElement("span");
+      feedbackSpan.className = "feedback";
+      div.appendChild(feedbackSpan);
+
+      div.addEventListener("click", () => {
+        if (answeredCorrectly) return; // no further clicks after correct answer
+        if (div.classList.contains("disabled")) return; // ignore clicks on disabled answers
+
+        currentChances++;
+
+        if (option.isCorrect) {
+          // Correct answer clicked
+          div.querySelector(".feedback").textContent = "✅";
+          answeredCorrectly = true;
+          disableAllExcept(div);
+        } else {
+          // Wrong answer clicked
+          div.querySelector(".feedback").textContent = "❌";
+
+          if (currentChances >= 2) {
+            // Reveal correct answer after second wrong attempt
+            showCorrectAnswer();
+            disableAllExcept(null);
+          } else {
+            // Disable only this wrong choice so user can try again
+            div.classList.add("disabled");
+          }
+        }
+      });
+
+      answersElem.appendChild(div);
+    });
+
+    farsiContextElem.textContent = vocab.farsiContext;
+    farsiContextElem.classList.remove("context-clear");
+    englishContextElem.textContent = "";
+    revealBtn.disabled = false;
+
+    // Load audio
+    audioPlayer.src = vocab.audio;
+    audioPlayer.load();
+
+    // Update navigation buttons and progress
+    progressText.textContent = `Vocabulary ${index + 1} of ${totalWords}`;
+    backBtn.disabled = index === 0;
+    nextBtn.disabled = index === totalWords - 1;
+  }
+
+  function disableAllExcept(exceptDiv) {
+    const answerBoxes = answersElem.querySelectorAll(".answer-box");
+    answerBoxes.forEach(box => {
+      if (box !== exceptDiv) {
+        box.classList.add("disabled");
+      }
+    });
+  }
+
+  function showCorrectAnswer() {
+    const answerBoxes = answersElem.querySelectorAll(".answer-box");
+    answerBoxes.forEach(box => {
+      if (box.dataset.isCorrect === "true") {
+        box.querySelector(".feedback").textContent = "✅";
+      }
+    });
+  }
+
+  document.getElementById("reveal-btn").addEventListener("click", () => {
+    farsiContextElem.classList.add("context-clear");
+    englishContextElem.textContent = vocabData[currentIndex].englishContext;
+    document.getElementById("reveal-btn").disabled = true;
+  });
+
+  document.getElementById("back-btn").addEventListener("click", () => {
+    if (currentIndex > 0) {
+      currentIndex--;
+      loadWord(currentIndex);
+    }
+  });
+
+  document.getElementById("next-btn").addEventListener("click", () => {
+    if (currentIndex < totalWords - 1) {
+      currentIndex++;
+      loadWord(currentIndex);
+    }
+  });
+
+  // Initialize
+  loadWord(currentIndex);
+</script>
+
+</body>
+</html>
